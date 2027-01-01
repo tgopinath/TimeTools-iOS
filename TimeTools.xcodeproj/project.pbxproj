@@ -53,6 +53,11 @@
 			path = CountdownWidget;
 			sourceTree = "<group>";
 		};
+		AA0000000000000000000301 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -79,6 +84,7 @@
 			children = (
 				AA0000000000000000000002 /* TimeTools */,
 				AA0000000000000000000010 /* TimeTools-Info.plist */,
+				AA0000000000000000000301 /* Shared */,
 				AA0000000000000000000103 /* CountdownWidget */,
 				AA0000000000000000000102 /* CountdownWidget-Info.plist */,
 				AA0000000000000000000005 /* Products */,
@@ -112,6 +118,7 @@
 				AA0000000000000000000113 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
+				AA0000000000000000000301 /* Shared */,
 				AA0000000000000000000002 /* TimeTools */,
 			);
 			name = TimeTools;
@@ -135,6 +142,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
+				AA0000000000000000000301 /* Shared */,
 				AA0000000000000000000103 /* CountdownWidget */,
 			);
 			name = CountdownWidgetExtension;
@@ -174,6 +182,18 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
+				ja,
+				es,
+				fr,
+				de,
+				pt,
+				ru,
+				ar,
+				hi,
+				ta,
+				id,
+				ko,
 			);
 			mainGroup = AA0000000000000000000004;
 			minimizedProjectReferenceProxies = 1;

@@ -18,7 +18,7 @@ struct ToolDefinition: Hashable, Identifiable {
     func matches(_ query: String) -> Bool {
         let q = query.trimmingCharacters(in: .whitespaces).lowercased()
         if q.isEmpty { return true }
-        return title.lowercased().contains(q) || description.lowercased().contains(q) || keywords.contains { $0.contains(q) }
+        return tr(title).lowercased().contains(q) || tr(description).lowercased().contains(q) || title.lowercased().contains(q) || description.lowercased().contains(q) || keywords.contains { $0.contains(q) }
     }
 }
 

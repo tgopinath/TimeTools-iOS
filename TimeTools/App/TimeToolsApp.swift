@@ -15,6 +15,7 @@ struct TimeToolsApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .localized()
                 .environment(settings)
                 .preferredColorScheme(settings.theme == .system ? nil : (settings.theme == .dark ? .dark : .light))
                 .modifier(BackgroundWork(settings: settings, context: container.mainContext))
@@ -285,6 +286,7 @@ struct SettingsView: View {
                 NotificationStatusRow()
             } header: { Text("Notifications") } footer: { Text("Needed for alarms, timers, Pomodoro and reminders.") }
             Section("Display") {
+                LanguagePicker()
                 Picker("Appearance", selection: $settings.theme) {
                     ForEach(ThemeMode.allCases) { Text($0.label).tag($0) }
                 }

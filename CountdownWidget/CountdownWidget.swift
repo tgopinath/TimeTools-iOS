@@ -55,7 +55,7 @@ struct CountdownWidgetView: View {
         let days = a / 86_400, hours = a % 86_400 / 3600
         let passed = seconds < 0
         VStack(alignment: .leading, spacing: 4) {
-            Text(entry.event).font(.headline).lineLimit(2)
+            Text(verbatim: entry.event).font(.headline).lineLimit(2)
             Spacer(minLength: 0)
             if passed {
                 Text("\(days) day\(days == 1 ? "" : "s") ago").font(.title2.weight(.semibold)).foregroundStyle(.secondary)

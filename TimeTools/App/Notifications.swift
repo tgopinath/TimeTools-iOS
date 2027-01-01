@@ -17,8 +17,8 @@ import TimeToolsCore
 
     func configure() {
         center.delegate = self
-        let snooze = UNNotificationAction(identifier: "SNOOZE", title: "Snooze")
-        let stop = UNNotificationAction(identifier: "STOP", title: "Stop", options: [.destructive])
+        let snooze = UNNotificationAction(identifier: "SNOOZE", title: tr("Snooze"))
+        let stop = UNNotificationAction(identifier: "STOP", title: tr("Stop"), options: [.destructive])
         center.setNotificationCategories([UNNotificationCategory(identifier: Self.alarmCategory, actions: [snooze, stop], intentIdentifiers: [])])
     }
 
@@ -65,8 +65,8 @@ import TimeToolsCore
 
     private func content(_ title: String, _ body: String, _ sound: UNNotificationSound, _ category: String?, _ info: [String: Any], _ timeSensitive: Bool) -> UNMutableNotificationContent {
         let c = UNMutableNotificationContent()
-        c.title = title
-        c.body = body
+        c.title = tr(title)
+        c.body = tr(body)
         c.sound = sound
         c.userInfo = info
         if let category { c.categoryIdentifier = category }

@@ -3,7 +3,7 @@ import SwiftData
 import WidgetKit
 import TimeToolsCore
 
-private let monthNames = Calendar(identifier: .gregorian).shortMonthSymbols
+private var monthNames: [String] { Lang.months }
 
 /// "Remind me" toggle plus "how many days before"; asks for notification permission when switched on.
 private struct ReminderControls: View {
@@ -41,7 +41,7 @@ struct MonthGrid: View {
         let today = CivilDate.today()
         VStack(spacing: 6) {
             HStack {
-                ForEach(AlarmMath.shortDayNames, id: \.self) { Text(String($0.prefix(1))).font(.caption.weight(.semibold)).foregroundStyle(.secondary).frame(maxWidth: .infinity) }
+                ForEach(1...7, id: \.self) { Text(verbatim: Lang.weekday($0, letter: true)).font(.caption.weight(.semibold)).foregroundStyle(.secondary).frame(maxWidth: .infinity) }
             }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 7), spacing: 4) {
                 ForEach(Array(cells.enumerated()), id: \.offset) { _, d in
@@ -111,7 +111,7 @@ struct BirthdaysView: View {
                 Button { editing = b } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(b.name).font(.headline).foregroundStyle(.primary)
+                            Text(verbatim: b.name).font(.headline).foregroundStyle(.primary)
                             Text(formatShortDay(next) + (age.map { " · turns \($0)" } ?? "") + (b.remind ? " · 🔔" : ""))
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
@@ -237,7 +237,7 @@ struct AnniversariesView: View {
                 Button { editing = a } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(a.title).font(.headline).foregroundStyle(.primary)
+                            Text(verbatim: a.title).font(.headline).foregroundStyle(.primary)
                             Text("Since \(formatDate(start))" + (years > 0 ? " · \(plural(years, "year")) on \(next.date().formatted(.dateTime.day().month(.abbreviated)))" : "") + (a.remind ? " · 🔔" : ""))
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
@@ -341,7 +341,7 @@ struct CountdownsView: View {
                         Button { editing = c } label: {
                             VStack(alignment: .leading, spacing: 4) {
                                 HStack {
-                                    Text(c.title).font(.headline).foregroundStyle(.primary).lineLimit(1)
+                                    Text(verbatim: c.title).font(.headline).foregroundStyle(.primary).lineLimit(1)
                                     Spacer()
                                     if c.pinned { Image(systemName: "pin.fill").foregroundStyle(Color.accentColor).accessibilityLabel("Pinned") }
                                 }
@@ -460,8 +460,8 @@ struct CalendarPlannerView: View {
                             }
                             .frame(width: 76, alignment: .leading)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(e.title).font(.headline).foregroundStyle(.primary)
-                                if !e.notes.isEmpty { Text(e.notes).font(.footnote).foregroundStyle(.secondary).lineLimit(2) }
+                                Text(verbatim: e.title).font(.headline).foregroundStyle(.primary)
+                                if !e.notes.isEmpty { Text(verbatim: e.notes).font(.footnote).foregroundStyle(.secondary).lineLimit(2) }
                                 if e.remindBefore != nil { Text("🔔 " + remindLabel(e.remindBefore)).font(.caption).foregroundStyle(.secondary) }
                             }
                         }
@@ -699,7 +699,7 @@ struct StreaksView: View {
                     NavigationLink { StreakDetail(activity: a) } label: {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(a.name).font(.headline)
+                                Text(verbatim: a.name).font(.headline)
                                 Text("🔥 \(s.current) · best \(s.longest)").font(.footnote).foregroundStyle(.secondary)
                             }
                             Spacer()
@@ -770,7 +770,7 @@ struct StreakDetail: View {
                 MonthGrid(month: month, marked: done) { StreakDetail.toggle(activity, $0, context) }
             } footer: { Text("Tap a day to mark it done or not done.") }
         }
-        .navigationTitle(activity.name)
+        .navigationTitle(Text(verbatim: activity.name))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {

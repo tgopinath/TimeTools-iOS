@@ -92,7 +92,7 @@ struct ResultLine: Identifiable {
 
 extension Array where Element == ResultLine {
     /// Copy/share text: one "label: value" per line.
-    func asText(_ title: String) -> String { title + "\n" + map { "\($0.label): \($0.value)" }.joined(separator: "\n") }
+    func asText(_ title: String) -> String { tr(title) + "\n" + map { "\(tr($0.label)): \(tr($0.value))" }.joined(separator: "\n") }
 }
 
 /// A result card: the headline value large, the rest as label–value rows, with Copy and Share.

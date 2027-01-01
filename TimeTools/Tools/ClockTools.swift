@@ -23,7 +23,7 @@ struct ClockPicker: View {
             get: { Calendar.current.date(bySettingHour: time.hour, minute: time.minute, second: 0, of: Date()) ?? Date() },
             set: { let c = Calendar.current.dateComponents([.hour, .minute], from: $0); time = ClockTime(c.hour ?? 0, c.minute ?? 0) }),
                    displayedComponents: .hourAndMinute)
-            .environment(\.locale, Locale(identifier: use24h ? "en_GB" : "en_US"))
+            .environment(\.locale, Lang.locale(use24h: use24h))
     }
 }
 
@@ -483,7 +483,7 @@ private struct AlarmEditor: View {
                         set: { let c = Calendar.current.dateComponents([.hour, .minute], from: $0); draft.time = ClockTime(c.hour ?? 0, c.minute ?? 0) }),
                                displayedComponents: .hourAndMinute)
                         .datePickerStyle(.wheel).labelsHidden().frame(maxWidth: .infinity)
-                        .environment(\.locale, Locale(identifier: use24h ? "en_GB" : "en_US"))
+                        .environment(\.locale, Lang.locale(use24h: use24h))
                 }
                 Section {
                     HStack(spacing: 6) {
@@ -492,14 +492,14 @@ private struct AlarmEditor: View {
                             Button {
                                 if on { draft.days.remove(d) } else { draft.days.insert(d) }
                             } label: {
-                                Text(String(AlarmMath.shortDayNames[d - 1].prefix(1)))
+                                Text(verbatim: Lang.weekday(d, letter: true))
                                     .font(.subheadline.weight(.semibold))
                                     .frame(width: 36, height: 36)
                                     .foregroundStyle(on ? Color.white : Color.primary)
                                     .background(on ? Color.accentColor : Color(.tertiarySystemFill), in: Circle())
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel(AlarmMath.shortDayNames[d - 1])
+                            .accessibilityLabel(Text(verbatim: Lang.weekday(d)))
                             .accessibilityAddTraits(on ? .isSelected : [])
                         }
                     }
